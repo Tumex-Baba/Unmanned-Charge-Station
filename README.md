@@ -1,129 +1,63 @@
-# Unmanned Smart Charging Station (2-Bay Prototype)
+# Unmanned Smart Charging Station (2-Bay)
 
 **Authors:** Oluwatunmise Adegbuji & Joel  
-**Project:** Unmanned Charge Station – student prototype  
-**Web application:** https://iotcharging.vercel.app/  
-**Hardware revision:** Controller PCB Rev 2.1 (2026-12-10)
+**Live web app:** https://iotcharging.vercel.app/  
+**Hardware:** ESP32 controller, 2 AC sockets + 2 lock solenoids, ZMCT103C current sensing, keypad + I2C LCD
 
----
+## Repository contents
 
-## Overview
+| Path | Description |
+|------|-------------|
+| `firmware/main.ino` | ESP32 firmware (Arduino) – OTP, relays, current sense, Firebase billing |
+| `webapp/index.html` | User & admin web dashboard UI |
+| `webapp/core.js` | Firebase client logic (OTP, credit, slots) |
+| `hardware/kicad-ss/` | Single-sided KiCad project + Gerbers + docs (see its README) |
+| `schematic/` | Original hand-drawn schematic PDF |
+| `docs/` | Additional documentation |
 
-This repository contains the digital design resources for a **2-bay unmanned EV/device charging station**. Users authenticate with a **6-digit PIN** via a web app or USSD, after which the station unlocks the selected bay and energises the corresponding AC socket. Current sensing monitors load and supports session control.
+## How the system works
 
-The prototype is powered from a **220 V AC → 12 V DC** adapter (solar was omitted for cost reasons on this build). The controller is built around an **ESP32** with relays, current sensors, keypad, LCD, and buzzer.
+1. User registers / logs in on the web app and recharges credit (demo payment: ₦100 = 1000 Wh).
+2. User selects a free slot and generates a 6-digit OTP (valid ~60 s for unlock; a second copy is kept for pickup).
+3. At the station, user presses `*` then enters the OTP on the keypad and confirms with `#`.
+4. Controller unlocks the bay solenoid, then (after `*` confirm) energises the AC socket.
+5. Current sensors measure load; energy is integrated and billed to Firebase credit every 60 s.
+6. When credit runs out, power stops but the bay stays occupied until a pickup OTP is entered.
+7. Pickup OTP unlocks the bay, final energy is billed, and the slot returns to available.
 
-### System behaviour (high level)
-
-1. User obtains or enters a 6-digit PIN (web app or USSD).
-2. On the station, PIN is entered on the keypad (or validated via the cloud).
-3. On success, the bay lock solenoid is released and the AC socket is switched on via relay.
-4. ZMCT103C current sensors measure load; session can be ended by timeout, user action, or fault.
-5. Buzzer and LCD provide local feedback; status is also visible on the web app.
-
----
-
-## Repository structure
-
-```
-├── README.md                 ← this file
-├── hardware/
-│   ├── kicad/                ← KiCad 8/9 project (schematic + PCB Rev 2.1)
-│   └── gerbers/              ← Production Gerber + drill files + BOM notes
-├── firmware/                 ← ESP32 firmware (placeholder – add source here)
-├── mechanical/               ← 3D enclosure / mechanical CAD (placeholder)
-└── docs/                     ← Additional documentation
-```
-
----
-
-## Hardware – Controller board (Rev 2.1)
-
-| Item | Detail |
-|------|--------|
-| Board size | 150 × 100 mm, 2-layer FR4 |
-| MCU | ESP32 DevKit V1 (30-pin DOIT style) |
-| Current sensors | 2 × ZMCT103C AC current modules |
-| Relays | 4 × SRD-12VDC-SL-C (or Songle equivalent) – 2 sockets + 2 locks |
-| Power | 12 V input → buck → 5 V for logic; 12 V for relay coils |
-| Local UI | I²C LCD (0x27), 4×3 keypad, buzzer |
-
-### Authoritative GPIO map (matches firmware)
+### GPIO map (matches firmware and PCB)
 
 | Function | GPIO |
 |----------|------|
 | Socket 1 relay | 26 |
 | Socket 2 relay | 25 |
-| Lock / solenoid 1 | 33 |
-| Lock / solenoid 2 | 32 |
+| Lock 1 | 33 |
+| Lock 2 | 32 |
 | Buzzer | 27 |
-| Current sensor 1 | 34 |
-| Current sensor 2 | 35 |
+| Current 1 / 2 | 34 / 35 |
 | LCD SDA / SCL | 21 / 22 |
 | Keypad rows | 13, 14, 12, 18 |
-| Keypad columns | 19, 23, 15 |
+| Keypad cols | 19, 23, 15 |
 
-### Files
+## Hardware manufacturing
 
-- **KiCad project:** `hardware/kicad/`  
-  Open `SmartChargingStation.kicad_pro` in KiCad 8 or 9.
-- **Gerbers for manufacture:** `hardware/gerbers/`  
-  Includes F_Cu, B_Cu, masks, silkscreen, edge cuts, PTH & NPTH drills.  
-  See `hardware/gerbers/README.txt` for stack-up notes and pre-power checklist.
-- **BOM:** `hardware/kicad/BOM.csv` (and a shorter copy under gerbers).
-- **Top-view render:** `hardware/kicad/PCB_Top_View.png`
+See `hardware/kicad-ss/README.md` and the Gerbers under `hardware/kicad-ss/fab/gerbers/`.  
+A complete single-sided project zip is also provided as `SmartChargingStation_SingleSided.zip` (upload as a GitHub Release asset if not already expanded in the tree).
 
-**Safety notes:** 230 VAC side must be fused and enclosed in an insulated enclosure. Verify relay NO/NC jumpers and ESP32 header spacing before powering.
+**Safety:** 230 VAC side must be fused and enclosed. Observe creepage/clearance rules in the KiCad DRC file.
 
----
+## Firmware notes
 
-## Firmware
+- Requires `station_core.h` + `secrets.h` (Firebase credentials) for full cloud mode; otherwise runs in limited local mode.
+- Libraries: LiquidCrystal_I2C, Keypad, WiFi, FirebaseESP32.
 
-The production firmware runs on the ESP32 and coordinates:
+## Web app notes
 
-- Keypad / PIN validation (local + cloud)
-- Relay and lock control
-- Current sensing (ZMCT103C → ADC)
-- LCD status and buzzer feedback
-- Communication with the web backend
-
-**Source code is not yet committed** in this repository. Place the Arduino / PlatformIO / ESP-IDF project under `firmware/` and update this section.
-
-Web app (live): https://iotcharging.vercel.app/
-
----
-
-## Mechanical / 3D design
-
-Enclosure and mechanical CAD files (STEP, STL, etc.) should be placed under `mechanical/`. None are present in this initial upload.
-
----
-
-## How to manufacture the PCB
-
-1. Download the contents of `hardware/gerbers/`.
-2. Upload the Gerber set to your preferred PCB house (JLCPCB, PCBWay, etc.).
-3. Suggested: 1.6 mm FR4, 1 oz copper (2 oz preferred on the mains side), HASL or ENIG.
-4. Populate according to `BOM.csv`. Observe high-voltage clearances and fuse the AC input.
-
----
+- Deploy `index.html` + `core.js` + a `config.js` containing `firebaseConfig` and `ADMIN_PASSWORD`.
+- Live instance: https://iotcharging.vercel.app/
 
 ## Sharing with the department
 
-This repository is public under the account **Tumex-Baba**.  
-To share with the department’s GitHub organisation or account, either:
+This repository is public: https://github.com/Tumex-Baba/Unmanned-Charge-Station  
 
-- Invite the department account as a collaborator (Settings → Collaborators), or  
-- Transfer / fork the repository into the department organisation.
-
-If you provide the exact GitHub username or organisation name of the department, the repository owner can complete the invite.
-
----
-
-## Licence / academic use
-
-Intended for academic evaluation of the Unmanned Charge Station project. Contact the authors before commercial reuse.
-
----
-
-*Generated and maintained as part of the Unmanned Charge Station student project.*
+Invite the department GitHub account as a collaborator (Settings → Collaborators) or transfer the repo to the department organisation. Provide the department username/org if you need help completing the invite.

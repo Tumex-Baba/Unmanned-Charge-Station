@@ -1,14 +1,11 @@
-# Firmware (ESP32)
+# ESP32 Firmware
 
-This folder is reserved for the ESP32 firmware that controls the 2-bay charging station.
+Main sketch: `main.ino`
 
-Expected contents (to be added by the team):
+Pin definitions, OTP flow, current sensing, energy billing and Firebase integration are implemented here.
 
-- Arduino sketch or PlatformIO / ESP-IDF project
-- PIN authentication logic (local keypad + cloud / USSD integration)
-- Relay and lock drivers (GPIO 26, 25, 33, 32)
-- ZMCT103C current sensing on ADC pins 34 & 35
-- I²C LCD and buzzer feedback
-- Wi-Fi / backend communication used by https://iotcharging.vercel.app/
+Optional companion headers (not in this repo – keep secrets private):
+- `station_core.h` – Firebase helpers
+- `secrets.h` – Firebase API keys / auth
 
-Until the source is committed, refer to the pin map in the root README and in `hardware/kicad/README.md`.
+Without those headers the firmware compiles in LIMITED MODE (no cloud).

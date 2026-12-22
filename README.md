@@ -56,8 +56,6 @@ A complete single-sided project zip is also provided as `SmartChargingStation_Si
 - Deploy `index.html` + `core.js` + a `config.js` containing `firebaseConfig` and `ADMIN_PASSWORD`.
 - Live instance: https://iotcharging.vercel.app/
 
-## Sharing with the department
+## This repository is public: https://github.com/Tumex-Baba/Unmanned-Charge-Station  
 
-This repository is public: https://github.com/Tumex-Baba/Unmanned-Charge-Station  
 
-Invite the department GitHub account as a collaborator (Settings → Collaborators) or transfer the repo to the department organisation. Provide the department username/org if you need help completing the invite.

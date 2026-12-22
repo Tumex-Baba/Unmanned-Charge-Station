@@ -1,6 +1,6 @@
-# Unmanned Smart Charging Station (2-Bay)
+# Unmanned Solar Charging Station for Rural and Peri-Urban Environments(2-Bay)
 
-**Authors:** Oluwatunmise Adegbuji & Joel  
+**Authors:** Oluwatunmise Adegbuji & Joel Ayobami
 **Live web app:** https://iotcharging.vercel.app/  
 **Hardware:** ESP32 controller, 2 AC sockets + 2 lock solenoids, ZMCT103C current sensing, keypad + I2C LCD
 

@@ -18,7 +18,7 @@
 
 ## How the system works
 
-1. User registers / logs in on the web app and recharges credit (demo payment: ₦100 = 1000 Wh).
+1. User registers / logs in on the web app and recharges credit (demo payment: ₦1 = 1.Wh).
 2. User selects a free slot and generates a 6-digit OTP (valid ~60 s for unlock; a second copy is kept for pickup).
 3. At the station, user presses `*` then enters the OTP on the keypad and confirms with `#`.
 4. Controller unlocks the bay solenoid, then (after `*` confirm) energises the AC socket.

@@ -1,0 +1,17 @@
+M48
+;DRILL file {KiCad}  (non-plated holes)
+;FORMAT={-:-/ absolute / inch / decimal}
+FMAT,2
+ICI,OFF
+METRIC,TZ
+T1C3.200
+%
+G90
+G05
+T1
+X10.0Y10.0
+X140.0Y10.0
+X10.0Y90.0
+X140.0Y90.0
+T0
+M30

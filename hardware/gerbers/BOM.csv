@@ -1,0 +1,16 @@
+Qty,Part,Designators
+2,Female header 1x15 2.54mm (ESP32 DevKit socket),U1A U1B
+4,"Relay SRD-12VDC-SL-C (5-pin, 12V coil)",K1 K2 K3 K4
+4,Pin header 1x3 2.54mm + shunt (NO/NC select),SJ1 SJ2 SJ3 SJ4
+7,Screw terminal 2-pos 5.08mm,J2 J3 J1 J6 J7 J4 J5
+6,Diode 1N4007 (DO-41),D5 D6 D1 D2 D3 D4
+5,Resistor 4.7k 1/4W (base),R1 R2 R3 R4 R5
+5,NPN transistor BC547 (TO-92),Q1 Q2 Q3 Q4 Q5
+4,Pin header 1x4 2.54mm,J13 J8 J10 J11
+1,"Electrolytic 220uF 25V (radial, 3.5mm pitch)",C3
+1,"Electrolytic 470uF 10V (radial, 3.5mm pitch)",C4
+3,Resistor 1k 1/4W,R8 R6 R7
+1,LED 3mm (power),LED1
+1,Pin header 1x7 2.54mm,J9
+2,Ceramic capacitor 100nF,C1 C2
+1,Pin header 1x2 2.54mm,J12

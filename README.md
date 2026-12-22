@@ -42,7 +42,7 @@
 ## Hardware manufacturing
 
 See `hardware/kicad-ss/README.md` and the Gerbers under `hardware/kicad-ss/fab/gerbers/`.  
-A complete single-sided project zip is also provided as `SmartChargingStation_SingleSided.zip` (upload as a GitHub Release asset if not already expanded in the tree).
+A complete single-sided project zip is also provided as `SmartChargingStation_SingleSided.zip` (upload as a GitHub Release asset if not already expanded in the t).
 
 **Safety:** 230 VAC side must be fused and enclosed. Observe creepage/clearance rules in the KiCad DRC file.
 
